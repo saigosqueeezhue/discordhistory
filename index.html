@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon site</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Titre principal du site -->
+<h1 class="titre-principal">Mon super site</h1>
+
+<!-- Bouton hamburger + menu -->
+<input type="checkbox" id="menu-toggle">
+<label for="menu-toggle" class="menu-btn">☰</label>
+<nav class="menu">
+    <a href="#page1">Page 1</a>
+    <a href="#page2">Page 2</a>
+    <a href="#page3">Page 3</a>
+    <a href="#page4">Page 4</a>
+    <a href="#page5">Page 5</a>
+</nav>
+
+<!-- Sections / “pages” -->
+<section id="page1" class="page">
+    <h2 class="titre-page scramble">Page 1</h2>
+    <div class="contenu">
+        <p>Contenu de la page 1, texte aligné à gauche avec marge.</p>
+    </div>
+</section>
+
+<section id="page2" class="page">
+    <h2 class="titre-page scramble">Page 2</h2>
+    <div class="contenu">
+        <p>Contenu de la page 2.</p>
+    </div>
+</section>
+
+<section id="page3" class="page">
+    <h2 class="titre-page scramble">Page 3</h2>
+    <div class="contenu">
+        <p>Contenu de la page 3.</p>
+    </div>
+</section>
+
+<section id="page4" class="page">
+    <h2 class="titre-page scramble">Page 4</h2>
+    <div class="contenu">
+        <p>Contenu de la page 4.</p>
+    </div>
+</section>
+
+<section id="page5" class="page">
+    <h2 class="titre-page scramble">Page 5</h2>
+    <div class="contenu">
+        <p>Contenu de la page 5.</p>
+    </div>
+</section>
+
+<!-- Script scramble -->
+<script>
+const scrambleChars = '!<>-_\\/[]{}—=+*^?#________';
+function scrambleText(element, text, duration = 1000) {
+    let iterations = 0;
+    const interval = 30;
+    const steps = duration / interval;
+    
+    const scrambleInterval = setInterval(() => {
+        element.innerText = text.split('').map((char, i) => {
+            if(i < iterations) return text[i];
+            return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+        }).join('');
+        
+        iterations += text.length / steps;
+        if(iterations >= text.length) {
+            element.innerText = text;
+            clearInterval(scrambleInterval);
+        }
+    }, interval);
+}
+
+function observeSections() {
+    const sections = document.querySelectorAll('.page');
+    const options = { threshold: 0.5 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting) {
+                const title = entry.target.querySelector('.scramble');
+                scrambleText(title, title.innerText);
+            }
+        });
+    }, options);
+
+    sections.forEach(section => observer.observe(section));
+}
+
+document.addEventListener('DOMContentLoaded', observeSections);
+</script>
+
+</body>
+</html>
